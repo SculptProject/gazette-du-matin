@@ -1,0 +1,48 @@
+name: Publier
+run-name: Publier le journal
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+    inputs:
+      message:
+        description: Notification à envoyer
+        type: choice
+        options: [aucune, edition, essai]
+        default: aucune
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    outputs: { message: "${{ steps.m.outputs.message }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: m
+        run: |
+          m="${CHOIX:-aucune}"
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$AVANT" 2>/dev/null && ! git diff --quiet "$AVANT" "$GITHUB_SHA" -- docs/data; then m=edition; fi
+          echo "message=$m" >> "$GITHUB_OUTPUT"
+        env: { CHOIX: "${{ inputs.message }}", AVANT: "${{ github.event.before }}" }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - id: d
+        uses: actions/deploy-pages@v4
+  notifier:
+    needs: site
+    if: needs.site.outputs.message != 'aucune'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - run: node scripts/notifier.mjs "$MESSAGE"
+        env: { GAZETTE: "${{ secrets.GAZETTE }}", MESSAGE: "${{ needs.site.outputs.message }}" }

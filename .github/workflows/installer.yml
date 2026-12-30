@@ -1,0 +1,25 @@
+name: Installer
+run-name: Relier le téléphone
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: ecriture, cancel-in-progress: false }
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/installer.mjs
+        env: { GAZETTE: "${{ secrets.GAZETTE }}" }
+      - run: |
+          git config user.name "La Gazette"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/keys.json
+          git diff --cached --quiet || git commit -m "Relie l'appli au téléphone"
+          git push origin HEAD:main
+      - run: gh workflow run publier.yml --ref main -f message=essai
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }

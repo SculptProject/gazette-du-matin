@@ -1,0 +1,4 @@
+node_modules/
+edition.json
+edition-*.json
+*.secret

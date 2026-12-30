@@ -1,0 +1,73 @@
+@font-face{font-family:"UnifrakturCook";src:url(fonts/unifrakturcook-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Old Standard TT";src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Old Standard TT";src:url(fonts/old-standard-tt-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Old Standard TT";src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-style:normal;font-display:swap}
+:root{--papier:#e9dfc3;--ombre:#d8cba6;--encre:#1b1712;--gris:#574d3d;--rouge:#8f1d14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--papier);color:var(--encre);font:17px/1.5 "Old Standard TT",Georgia,serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,3vw,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,3vw,env(safe-area-inset-left))}
+h1,h2,h3,p{margin:0}
+h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:900;line-height:1.08;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--encre);min-height:44px;padding:6px 16px;cursor:pointer}
+button:hover{background:var(--ombre)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{text-align:center}
+h1{font:700 clamp(41px,12.4vw,104px)/1 "UnifrakturCook","Old English Text MT",serif;padding:6px 0 10px}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;border-top:4px double;border-bottom:4px double;padding:6px 2px;font-size:15px}
+.gravure{display:block;width:100%;height:clamp(150px,30vw,270px);margin:14px 0 0;border:1px solid}
+.etat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-bottom:1px solid;font-style:italic}
+.etat p{flex:1 1 220px}
+.presse p::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:pts 1.4s steps(1) infinite}
+@keyframes pts{0%{content:"."}33%{content:".."}66%{content:"..."}}
+.manchette{padding:20px 0 22px;border-bottom:4px double}
+.manchette h2{font-size:clamp(32px,5.6vw,54px);text-align:center;margin:4px auto 12px;max-width:24ch}
+.rub{color:var(--rouge);font-weight:700;font-size:16px}
+.manchette .rub{text-align:center}
+.chapo{font-style:italic;font-size:20px;line-height:1.35;text-align:center;max-width:40em;margin:0 auto 14px}
+.manchette .texte{max-width:44em;margin:auto}
+.manchette .texte:not(.suite)::first-letter{font:900 3.5em/.8 "Playfair Display",serif;float:left;padding:6px 8px 0 0}
+.texte+.texte{margin-top:.7em}
+.points{margin:10px auto 0;padding-left:1.1em;max-width:44em}.points li{padding:3px 0}
+.sommaire{padding:14px 0;border-bottom:1px solid}.sommaire h3{font-size:21px;margin-bottom:4px}
+.sommaire ol{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:32px}
+.sommaire button{border:0;width:100%;text-align:left;padding:6px 0;line-height:1.3;text-decoration:underline;text-underline-offset:3px}
+.outils{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 0}.outils .lien{margin:0}
+.carnet{border-top:4px double;padding:20px 0}
+.carnet>h3{font-size:clamp(28px,5vw,38px)}.carnet>p{margin:6px 0 14px;font-style:italic}.carnet h4{font:700 19px/1.3 "Old Standard TT",Georgia,serif;margin:20px 0 6px;color:var(--rouge)}
+.carnet details{border-top:1px solid}.carnet details:last-of-type{border-bottom:1px solid}
+.carnet summary{cursor:pointer;padding:11px 34px 11px 0;min-height:44px;font-weight:700;font-size:18px;line-height:1.3;list-style:none;position:relative}
+.carnet summary::-webkit-details-marker{display:none}
+.carnet summary::after{content:"+";position:absolute;right:6px;top:6px;font-size:25px}.carnet [open]>summary::after{content:"–"}
+.carnet summary i{font-weight:400}
+.corps{max-width:44em;padding-bottom:16px}.corps p{margin-bottom:9px}.corps .plus{white-space:pre-line;border-left:1px solid;padding-left:14px;margin-top:10px}
+.lien{margin-top:8px}.lien a{display:inline-block;padding:10px 0;font-style:italic}
+.manchette .lien{text-align:center}
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 33px;overflow:hidden}
+.arts article{padding:18px 0;position:relative;border-bottom:1px solid;margin-bottom:-1px}
+.arts article::before{content:"";position:absolute;left:-17px;top:0;bottom:0;border-left:1px solid}
+.arts h3{font-size:26px;margin:2px 0 8px}
+.bas{border-top:4px double;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 32px;padding:20px 0}
+.bas h3{font-size:25px;margin-bottom:6px}
+.bas ul{margin:0;padding:0;list-style:none}.bas li{padding:9px 0;border-top:1px solid}
+.chiffre{background:var(--encre);color:var(--papier);padding:22px;text-align:center;align-self:start}
+.chiffre b{display:block;font:900 clamp(38px,9vw,58px)/1.1 "Playfair Display",serif;margin:4px 0 8px;overflow-wrap:anywhere}
+.note{padding:10px 0;font-style:italic;color:var(--gris);border-bottom:1px solid}
+.vide{text-align:center;padding:40px 0}.vide h2{font-size:34px;margin-bottom:10px}
+.archives{border-top:4px double;padding-top:18px}.archives h3{font-size:25px;margin-bottom:10px}
+.archives div{display:flex;flex-wrap:wrap;gap:8px}
+.archives [aria-current]{background:var(--encre);color:var(--papier)}
+.accueil{max-width:38em;margin:auto;padding:24px 0}
+.accueil h2{font-size:32px;margin-bottom:12px}
+.accueil p{margin-bottom:12px}
+.accueil ol{padding-left:1.3em}.accueil li{padding:5px 0}
+.accueil label{display:block;font-weight:700;margin:14px 0 4px}
+.accueil input,.accueil textarea{width:100%;font:16px/1.4 "Old Standard TT",Georgia,serif;color:var(--encre);background:#f4ecd6;border:1px solid var(--encre);border-radius:0;padding:11px}
+.accueil textarea{height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.principal{display:block;width:100%;margin:18px 0 10px;padding:14px 18px;background:var(--rouge);color:#f7efdb;font:900 20px/1.2 "Playfair Display",Georgia,serif;border:1px solid var(--encre);outline:1px solid var(--encre);outline-offset:3px;border-radius:0}
+.principal:hover{background:#74160f}
+.faute{color:var(--rouge);font-weight:700}
+.reglages{border-top:1px solid;margin-top:28px;padding-top:6px}.reglages summary{padding:11px 0;cursor:pointer}
