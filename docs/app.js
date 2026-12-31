@@ -31,6 +31,8 @@ const lien = (p, u, t) => { if (typeof u === 'string' && u.startsWith('https://'
 const bouton = (c, t, f) => { const b = el('button', c, t); b.type = 'button'; b.onclick = f; return b; };
 
 /* ---------- le journal ---------- */
+// Ouvre Claude avec une question déjà écrite sur la notion.
+const versClaude = (terme, definition) => 'https://claude.ai/new?q=' + encodeURIComponent(`Je vise une carrière en finance de marché. Explique-moi en détail : « ${terme} ».${definition ? ` J'ai déjà lu ceci : ${definition}` : ''}\n\nVa plus loin : mécanisme pas à pas, exemple chiffré, formules utiles, usage en salle de marché, erreurs fréquentes et questions d'entretien possibles.`);
 function article(a, tete) {
   const n = el(tete ? 'section' : 'article', tete ? 'manchette' : '');
   if (a.rubrique) n.append(el('p', 'rub', a.rubrique));
@@ -48,16 +50,17 @@ function rubrique(titre, rangs, rendu) {
 function carnet(c) {
   const s = el('section', 'carnet');
   s.append(el('h3', '', 'Le carnet du trader'), el('p', '', 'Touchez une ligne pour l’ouvrir. Les explications vont au-delà de la newsletter et viennent de Claude.'));
-  const ligne = (titre, anglais, rangs, plus) => {
+  const ligne = (titre, anglais, rangs, plus, savoir) => {
     const d = el('details'), m = el('summary', '', titre), b = el('div', 'corps');
     if (anglais) m.append(' ', el('i', '', '(' + anglais + ')'));
     rangs.forEach(([t, v]) => { if (v) { const p = el('p'); if (t) p.append(el('strong', '', t + ' : ')); p.append(el('span', '', v)); b.append(p); } });
     if (plus) { const z = el('div', 'plus', plus), k = bouton('', 'Approfondir', () => { z.hidden = !z.hidden; k.textContent = z.hidden ? 'Approfondir' : 'Réduire'; }); z.hidden = true; b.append(k, z); }
+    if (savoir) lien(b, versClaude(titre, savoir), 'En savoir plus avec Claude');
     d.append(m, b); s.append(d);
   };
   const bloc = (t, l, f) => { if (tab(l).length) { s.append(el('h4', '', t)); tab(l).forEach(f); } };
-  bloc('Vocabulaire et notions', c.notions, n => ligne(n.terme || '', n.anglais, [['', n.definition], ['Dans l’actualité', n.actualite], ['À retenir', n.retenir]], n.plus));
-  bloc('Ce que l’actualité peut changer sur les marchés', c.marches, n => ligne(n.titre || '', '', [['', n.texte]], n.plus));
+  bloc('Vocabulaire et notions', c.notions, n => ligne(n.terme || '', n.anglais, [['', n.definition], ['Dans l’actualité', n.actualite], ['À retenir', n.retenir]], n.plus, n.definition));
+  bloc('Ce que l’actualité peut changer sur les marchés', c.marches, n => ligne(n.titre || '', '', [['', n.texte]], n.plus, n.texte));
   bloc('S’entraîner pour un entretien', c.questions, q => ligne(q.question || '', '', [['Éléments de réponse', q.reponse]]));
   return s;
 }
